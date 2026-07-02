@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+// Load secrets from local.properties, which is NOT committed to version control.
+// Add a line like: COMMENT_API_KEY=your-generated-key
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
 android {
     namespace 'com.example.commenttranscriber'
     compileSdk 34
@@ -12,6 +20,12 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
+
+        buildConfigField "String", "API_KEY", "\"${localProps.getProperty('COMMENT_API_KEY', '')}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
