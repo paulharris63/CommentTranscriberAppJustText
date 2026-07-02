@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Comment Transcriber</string>
+    <string name="btn_record_idle">Tap to Record Comment</string>
+    <string name="btn_record_listening">Listening… Tap to Stop</string>
+    <string name="btn_upload">Upload Transcript</string>
+    <string name="hint_transcript">Your transcribed comment will appear here…</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_uploading">Uploading…</string>
+    <string name="status_success">Uploaded successfully</string>
+    <string name="status_error">Upload failed: %1$s</string>
+    <string name="permission_denied">Microphone permission is required to record comments.</string>
+</resources>
