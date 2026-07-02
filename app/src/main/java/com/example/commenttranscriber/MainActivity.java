@@ -33,7 +33,7 @@ import retrofit2.Response;
 public class MainActivity extends AppCompatActivity {
 
     // TODO: point this at your real REST endpoint.
-    private static final String UPLOAD_URL = "https://192.168.1.183/api/comments";
+    private static final String UPLOAD_URL = "https://paulharris.eu/api/comments";
 
     private TextView statusText;
     private TextView transcriptText;
