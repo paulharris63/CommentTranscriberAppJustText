@@ -1,11 +1,8 @@
 package com.example.commenttranscriber.network;
 
-import com.example.commenttranscriber.BuildConfig;
-
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
-import okhttp3.Request;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -31,13 +28,6 @@ public final class RetrofitClient {
                             .connectTimeout(15, TimeUnit.SECONDS)
                             .readTimeout(15, TimeUnit.SECONDS)
                             .writeTimeout(15, TimeUnit.SECONDS)
-                            .addInterceptor(chain -> {
-                                Request original = chain.request();
-                                Request withApiKey = original.newBuilder()
-                                        .header("X-API-Key", BuildConfig.API_KEY)
-                                        .build();
-                                return chain.proceed(withApiKey);
-                            })
                             .addInterceptor(logging)
                             .build();
 
